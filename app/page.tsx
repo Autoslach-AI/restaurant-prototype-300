@@ -531,7 +531,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg)] font-sans antialiased text-[var(--color-text)] selection:bg-[var(--color-accent-primary)] selection:text-white">
-      <ScrollFilm />
       {/* Global Navbar */}
       <Navbar
         viewMode={viewMode}
