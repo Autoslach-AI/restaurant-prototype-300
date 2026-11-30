@@ -1,0 +1,42 @@
+PROMPT À COLLER DANS GOOGLE AI STUDIO
+(à utiliser seulement quand les fichiers sont déjà dans le projet : voir LISEZMOI.md, étapes 1 à 3)
+
+----------------------------------------------------------------------
+
+Tu dois faire UN SEUL changement : afficher sur la page d'accueil un composant déjà écrit, nommé ScrollFilm.
+
+CONTEXTE
+Le composant est déjà dans le projet :
+- src/components/ScrollFilm/ScrollFilm.tsx
+- src/components/ScrollFilm/scrollFilm.css
+Les images et polices sont déjà dans le dossier public/film (sous-dossiers d, m, fonts).
+Ces fichiers sont FINIS et VALIDÉS. Ce sont des fichiers de référence, pas des brouillons.
+
+CE QUE TU DOIS FAIRE (uniquement ça)
+1. Dans le fichier de la page d'accueil, ajoute l'import :
+   import ScrollFilm from '@/components/ScrollFilm/ScrollFilm';
+   (si l'alias '@/' n'existe pas dans le projet, utilise le chemin relatif correct)
+2. Place <ScrollFilm /> tout en haut du contenu de la page d'accueil, avant toutes les autres sections.
+3. Vérifie qu'aucun élément PARENT de <ScrollFilm /> n'a de style "overflow" (overflow: hidden, auto, scroll, overflow-x: hidden, ou la classe Tailwind overflow-hidden / overflow-x-hidden / overflow-auto). S'il y en a un sur le conteneur direct de la page d'accueil, dis-le-moi AVANT de le modifier et attends ma réponse.
+
+INTERDICTIONS STRICTES
+- Ne modifie PAS ScrollFilm.tsx ni scrollFilm.css. Pas une seule ligne, pas un renommage, pas une "amélioration".
+- Ne touche PAS aux images, aux polices ni au dossier public/film.
+- Ne réécris PAS le composant, ne le convertis pas en autre chose, ne le découpe pas en plusieurs fichiers.
+- N'installe AUCUNE bibliothèque (pas de GSAP, pas de framer-motion, pas de Lenis, rien). Le composant fonctionne avec React seulement.
+- Ne touche à rien d'autre sur la page d'accueil : header, sections existantes, couleurs, textes, mise en page restent identiques.
+- Ne modifie ni le layout global, ni le fichier de style global, ni la configuration (next.config, tailwind.config, tsconfig).
+- N'ajoute aucun autre composant, aucune autre page.
+- Ne supprime pas la ligne 'use client' en haut de ScrollFilm.tsx.
+
+SI LE DOSSIER public/film EST ABSENT DANS GOOGLE AI STUDIO
+Les images (143 fichiers) seront ajoutées plus tard directement dans le dépôt du site, pas ici. Dans ce cas :
+- ne crée AUCUNE image, aucun faux fichier, aucun placeholder à la place ;
+- ne modifie pas le composant pour "corriger" le chargement ;
+- l'écran noir avec « 0 % » dans l'aperçu est NORMAL tant que les images ne sont pas là. Ne le signale pas comme une erreur.
+
+SI QUELQUE CHOSE BLOQUE
+Si une erreur apparaît (import introuvable, erreur de build, etc.), copie-moi l'erreur exacte et propose UNE correction minimale. N'applique rien d'autre sans mon accord.
+
+À LA FIN
+Dis-moi en 3 lignes maximum : quel fichier tu as modifié, la ou les lignes ajoutées, et si l'étape 3 (overflow) a posé problème.

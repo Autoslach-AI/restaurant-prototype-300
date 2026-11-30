@@ -39,6 +39,18 @@ export interface BusinessConfig {
     message?: string;
   };
   low_stock_threshold?: number;
+  site?: {
+    hero?: {
+      video_url?: string;
+      poster_url?: string;
+      eyebrow?: string;
+      title?: string;
+      subtitle?: string;
+      primary_label?: string;
+      secondary_label?: string;
+      quote_message?: string;
+    };
+  };
 }
 
 export interface Business {

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore }
 import { Check } from 'lucide-react';
 import { getStore, AppStore } from '@/lib/store';
 import Navbar from '@/components/Navbar';
+import ScrollFilm from '@/components/ScrollFilm/ScrollFilm';
 import ClientStorefront from '@/components/ClientStorefront';
 import MerchantDashboard from '@/components/MerchantDashboard';
 import WhatsAppSimulator from '@/components/WhatsAppSimulator';
@@ -530,6 +531,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg)] font-sans antialiased text-[var(--color-text)] selection:bg-[var(--color-accent-primary)] selection:text-white">
+      <ScrollFilm />
       {/* Global Navbar */}
       <Navbar
         viewMode={viewMode}
@@ -552,24 +554,27 @@ export default function HomePage() {
 
       {/* Main View Mode */}
       {viewMode === 'client' ? (
-        <ClientStorefront
-          business={activeBusiness}
-          categories={categories}
-          products={products}
-          cart={cart}
-          deliveryZones={store.getDeliveryZones(activeBusiness.id)}
-          onAddToCart={handleAddToCart}
-          onUpdateCartQty={handleUpdateCartQty}
-          onClearCart={() => store.clearCart()}
-          cartTotal={store.getCartTotal()}
-          isCartOpen={isCartOpen}
-          onCloseCart={() => setIsCartOpen(false)}
-          onOpenCart={() => setIsCartOpen(true)}
-          onCreateOrder={handleCreateOrder}
-          onSimulatePayment={handleSimulatePayment}
-          onSubmitRating={(orderId, rating, comment) => store.submitCustomerRating(orderId, rating, comment)}
-          soldTodayMap={soldTodayMap}
-        />
+        <>
+          <ScrollFilm />
+          <ClientStorefront
+            business={activeBusiness}
+            categories={categories}
+            products={products}
+            cart={cart}
+            deliveryZones={store.getDeliveryZones(activeBusiness.id)}
+            onAddToCart={handleAddToCart}
+            onUpdateCartQty={handleUpdateCartQty}
+            onClearCart={() => store.clearCart()}
+            cartTotal={store.getCartTotal()}
+            isCartOpen={isCartOpen}
+            onCloseCart={() => setIsCartOpen(false)}
+            onOpenCart={() => setIsCartOpen(true)}
+            onCreateOrder={handleCreateOrder}
+            onSimulatePayment={handleSimulatePayment}
+            onSubmitRating={(orderId, rating, comment) => store.submitCustomerRating(orderId, rating, comment)}
+            soldTodayMap={soldTodayMap}
+          />
+        </>
       ) : (
         <MerchantDashboard
           business={activeBusiness}

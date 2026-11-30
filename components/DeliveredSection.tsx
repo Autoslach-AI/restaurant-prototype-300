@@ -1330,8 +1330,8 @@ export default function DeliveredSection({
       columnStyles: {
         0: { cellWidth: 24 },
         1: { cellWidth: 28 },
-        2: { cellWidth: 22 },
-        3: { cellWidth: 32 },
+        2: { cellWidth: 25, overflow: 'visible' },
+        3: { cellWidth: 29 },
         4: { cellWidth: 53 },
         5: { cellWidth: 24, halign: 'right' },
         6: { cellWidth: 25 },
