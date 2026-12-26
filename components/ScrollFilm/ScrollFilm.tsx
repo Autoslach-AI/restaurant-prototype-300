@@ -58,7 +58,7 @@ export const DEFAULT_CONFIG: FilmConfig = {
   ],
   texts: [
     { t: 2.2, align: 'l', pal: 0, tag: 'Accueil',
-      desktop: ['UNE COMMANDE', 'EN RETARD.'], mobile: ['UNE', 'COMMANDE', 'EN RETARD.'] },
+      desktop: ['UNE COMMANDE', 'EN RETARD. TEST'], mobile: ['UNE', 'COMMANDE', 'EN RETARD. TEST'] },
     { t: 4.2, align: 'r', pal: 0,
       desktop: ['UN ÉVÉNEMENT', 'QUI NE SE PASSE', 'PAS COMME PRÉVU.'], mobile: ['UN', 'ÉVÉNEMENT', 'QUI NE SE', 'PASSE PAS', 'COMME PRÉVU.'] },
     { t: 6.2, align: 'l', pal: 0,
