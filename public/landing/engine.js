@@ -11,6 +11,7 @@ const lin=(x,a,b)=>clamp((x-a)/(b-a)), sm=(x,a,b)=>{const t=lin(x,a,b);return t*
 function spring(t,z,w){if(t<=0)return 0;if(t>=1)return 1;const wd=w*Math.sqrt(1-z*z),sg=z*w,v=1-Math.exp(-sg*t)*(Math.cos(wd*t)+(sg/wd)*Math.sin(wd*t));return lerp(v,1,sm(t,.82,1))}
 const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eout=t=>1-Math.pow(1-t,3), sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BLOB=window.__blob||(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}));   // images déjà préchargées par la page si possible
 
 /* ---- déroulé (en vh de scroll) ---- */
 const N=185, UF=430;                       // fin de la section 1 : film image 185
@@ -75,7 +76,7 @@ const vy=y=>oy+y*s;
 /* ---- chargement ---- */
 const bar=$('#load i');
 const blobs=new Array(N);let loaded=0;
-{let idx=0;const work=async()=>{while(idx<N){const i=idx++;try{const r=await fetch('f/'+String(i).padStart(4,'0')+'.webp');blobs[i]=await r.blob()}catch(e){}loaded++;bar.style.width=(loaded/N*100)+'%'}};
+{let idx=0;const work=async()=>{while(idx<N){const i=idx++;try{blobs[i]=await BLOB('f/'+String(i).padStart(4,'0')+'.webp')}catch(e){}loaded++;bar.style.width=(loaded/N*100)+'%'}};
  await Promise.all(Array.from({length:6},work))}
 for(const p of SPR){const im=new Image();im.className='sp';im.src='s/'+p.n+'.webp';im.draggable=false;im.style.opacity=0;spWrap.appendChild(im);p.el=im;p.vis=0;p.ph=Math.random()*6.28;try{await im.decode()}catch(e){}}
 $('#load').style.opacity=0;
@@ -125,8 +126,8 @@ function nextJob(){
 async function loadWorker(){
   for(;;){
     const job=nextJob();if(!job)return;const kind=job[0],k=job[1];
-    if(kind==='t'){tFlight.add(k);try{const r=await fetch('c/'+String(k).padStart(4,'0')+'.webp');if(!r.ok)throw 0;tblobs[k]=await r.blob()}catch(e){tTried.add(k)}tFlight.delete(k);if(Math.abs(k-tcur)<40)pumpT()}
-    else{vFlight.add(k);try{const r=await fetch('va/'+String(k).padStart(3,'0')+'.webp');if(!r.ok)throw 0;vablobs[k]=await r.blob()}catch(e){vTried.add(k)}vFlight.delete(k);if(Math.abs(k-(vcur>>2))<8)pumpV()}
+    if(kind==='t'){tFlight.add(k);try{tblobs[k]=await BLOB('c/'+String(k).padStart(4,'0')+'.webp')}catch(e){tTried.add(k)}tFlight.delete(k);if(Math.abs(k-tcur)<40)pumpT()}
+    else{vFlight.add(k);try{vablobs[k]=await BLOB('va/'+String(k).padStart(3,'0')+'.webp')}catch(e){vTried.add(k)}vFlight.delete(k);if(Math.abs(k-(vcur>>2))<8)pumpV()}
   }
 }
 

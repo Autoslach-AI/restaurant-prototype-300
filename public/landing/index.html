@@ -788,7 +788,18 @@ vid.addEventListener('error',()=>{vid.style.display='none'});
 function rewind(){ try{vid.currentTime=0}catch(e){} }
 const prog=ASSETS.map(()=>0);
 const target=()=>100*ASSETS.reduce((s,a,i)=>s+a.w*prog[i],0)/ASSETS.reduce((s,a)=>s+a.w,0);
-ASSETS.forEach((a,i)=>a.load(v=>{prog[i]=Math.max(prog[i],v)}));
+/* préchargement (réseau seulement) des images de la suite : f, c, va.
+   Il démarre dès que l'intro est chargée ; le moteur les redemande par __blob() et les reçoit déjà prêtes. */
+const __memo=new Map();
+window.__blob=u=>{let q=__memo.get(u);if(!q){q=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()});q.catch(()=>{__memo.delete(u)});__memo.set(u,q)}return q};
+const __pad=(i,n)=>String(i).padStart(n,'0');
+const __pf=[];for(let i=0;i<185;i++)__pf.push('f/'+__pad(i,4)+'.webp');for(let i=0;i<190;i++)__pf.push('c/'+__pad(i,4)+'.webp');for(let i=0;i<48;i++)__pf.push('va/'+__pad(i,3)+'.webp');
+let __pfK=0,__pfOn=false;
+let __pfRes;window.__pfDone=new Promise(r=>{__pfRes=r});let __pfAct=0;
+const __pfRun=async()=>{__pfAct++;while(__pfK<__pf.length){const u=__pf[__pfK++];try{await window.__blob(u)}catch(e){}}if(--__pfAct===0)__pfRes()};
+const startPrefetch=()=>{if(__pfOn)return;__pfOn=true;if(navigator.connection&&navigator.connection.saveData){__pfRes();return}for(let w=0;w<10;w++)__pfRun()};
+Promise.all(ASSETS.map((a,i)=>Promise.resolve(a.load(v=>{prog[i]=Math.max(prog[i],v)})).catch(()=>{}))).then(startPrefetch);
+setTimeout(startPrefetch,9000);
 
 /* ───── Anneau + compteur ───── */
 const CANCEL={};
@@ -1115,10 +1126,10 @@ const url=i=>i<NF?'frames/'+pad(i)+'.webp':i<CLEAN?'frames2/'+pad(i-NF)+'.webp':
 function loadFrame(i){return new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{imgs[i]=im;loaded[i]=1;nLoaded++;onLoaded();res()};im.onerror=()=>res();im.src=url(i)})}
 let qi=0;async function worker(){while(qi<TOT){const i=qi++;await loadFrame(i)}}
 function onLoaded(){load.style.setProperty('--lp',Math.min(100,nLoaded/40*100)+'%');if(!started&&loaded[0]&&nLoaded>=40)start()}
-/* chargement différé : les images ne se chargent que quand la page livraison approche (≈ 8 écrans), ou au plus tard après 25 s */
+/* chargement différé : les images ne se chargent que quand la page livraison approche (≈ 8 écrans), ou dès que le préchargement de l'accueil est fini (au plus tard après 2 min) */
 let kicked=false;function kick(){if(kicked)return;kicked=true;for(let k=0;k<6;k++)worker();setTimeout(()=>{if(!started&&loaded[0])start()},4000)}
 addEventListener('scroll',()=>{if(!kicked&&app.getBoundingClientRect().top<innerHeight*8)kick()},{passive:true});
-setTimeout(kick,25000);if(app.getBoundingClientRect().top<innerHeight*8)kick();window.__kickL=kick;
+(window.__pfDone||Promise.resolve()).then(()=>setTimeout(kick,2500));setTimeout(kick,120000);if(app.getBoundingClientRect().top<innerHeight*8)kick();window.__kickL=kick;
 function warm(i){i=Math.round(i);if(i<0||i>=TOT||warmed[i]||!loaded[i])return;warmed[i]=1;imgs[i].decode&&imgs[i].decode().catch(()=>{})}
 const warm2=i=>{if(i>=NF&&i<CLEAN)warm(i)};
 
