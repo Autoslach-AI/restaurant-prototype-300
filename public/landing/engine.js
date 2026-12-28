@@ -76,9 +76,13 @@ const vy=y=>oy+y*s;
 /* ---- chargement ---- */
 const bar=$('#load i');
 const blobs=new Array(N);let loaded=0;
-{let idx=0;const work=async()=>{while(idx<N){const i=idx++;try{blobs[i]=await BLOB('f/'+String(i).padStart(4,'0')+'.webp')}catch(e){}loaded++;bar.style.width=(loaded/N*100)+'%'}};
- await Promise.all(Array.from({length:6},work))}
-for(const p of SPR){const im=new Image();im.className='sp';im.src='s/'+p.n+'.webp';im.draggable=false;im.style.opacity=0;spWrap.appendChild(im);p.el=im;p.vis=0;p.ph=Math.random()*6.28;try{await im.decode()}catch(e){}}
+{let idx=0,openGate;const gate=new Promise(r=>{openGate=r});const GATE=Math.min(24,N);   // le film démarre dès les 24 premières images ; les autres arrivent derrière (near() montre l'image la plus proche en attendant)
+ const work=async()=>{while(idx<N){const i=idx++;try{blobs[i]=await BLOB('f/'+String(i).padStart(4,'0')+'.webp')}catch(e){}loaded++;bar.style.width=(loaded/N*100)+'%';if(loaded>=GATE)openGate()}};
+ Promise.all(Array.from({length:6},work)).then(openGate);
+ await gate}
+/* les ingrédients (sprites) : chargés en parallèle, sans bloquer le moteur ; ils servent bien plus loin dans la page */
+for(const p of SPR){const im=new Image();im.className='sp';im.draggable=false;im.style.opacity=0;spWrap.appendChild(im);p.el=im;p.vis=0;p.ph=Math.random()*6.28;
+  const u='s/'+p.n+'.webp';BLOB(u).then(b=>{im.src=URL.createObjectURL(b)}).catch(()=>{im.src=u}).then(()=>im.decode()).catch(()=>{})}
 $('#load').style.opacity=0;
 
 /* ---- clip du fil (RGBA, colonne x 480-800 de la vidéo 1280x720) : chargé en arrière-plan ---- */
@@ -513,4 +517,5 @@ window.__jump=u=>{window.scrollTo(0,u/100*H+__off());Ut=U=u;uVel=0;cur=Math.roun
 window.__state=()=>({bc:+brushCost.toFixed(2),U,s2On,vis:SPR.map(p=>+p.vis.toFixed(2)),bm:bmp.size,tbm:tbmp.size,tOk,tcur,vbm:vabmp.size,vcur});
 layout();pump();requestAnimationFrame(frame);
 for(let w=0;w<6;w++)loadWorker();
+const lateF=setInterval(()=>{pump();if(loaded>=N)clearInterval(lateF)},400);   // images du film arrivées après le départ
 })();

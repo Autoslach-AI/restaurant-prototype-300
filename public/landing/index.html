@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<base href="/landing/">
+<link rel="preload" href="engine.js" as="script">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Site Chez Ami</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,7 +194,9 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
 .h-btn.h-primary:hover{background:#c9522a;transform:translateY(-2px)}
 .h-btn.h-ghost{border-color:var(--h-line);color:var(--h-cream);background:rgba(13,11,9,.28)}
 .h-btn.h-ghost:hover{background:rgba(247,241,232,.14);border-color:rgba(247,241,232,.6);transform:translateY(-2px)}
-@media(max-width:520px){.h-btn{flex:1 1 100%}#h-app nav{gap:14px}#h-app nav a{font-size:.82rem}.h-logo{font-size:1.05rem}}
+@media(max-width:520px){.h-nc{display:none}.h-btn{flex:1 1 100%}#h-app nav{gap:10px}#h-app nav a{font-size:.8rem}.h-logo{font-size:1.05rem}.h-logo span{display:none}}
+@media(max-width:375px){#h-app nav a[data-go="menu"]{display:none}}
+@media(max-width:340px){#h-app nav a{font-size:.74rem}}
 /* tant que le défilement ne les a pas fait apparaître, l'en-tête et le texte ne captent pas les clics */
 .h-off{pointer-events:none}
 
@@ -472,8 +476,10 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
       </a>
       <nav aria-label="Navigation principale">
         <a href="#plats" data-go="menu">Plats</a>
-        <a href="https://wa.me/?text=Bonjour%20Chez%20Ami%2C%20je%20voudrais%20me%20faire%20livrer" target="_blank" rel="noopener">Livraison</a>
-        <a href="https://wa.me/?text=Bonjour%20Chez%20Ami" target="_blank" rel="noopener">Contact</a>
+        <a href="/evenement">Événement</a>
+        <a href="/plateforme">Plateforme</a>
+        <a href="/plateforme?vue=dashboard">Dashboard</a>
+        <a class="h-nc" href="https://wa.me/?text=Bonjour%20Chez%20Ami" target="_blank" rel="noopener">Contact</a>
       </nav>
     </header>
 
@@ -553,7 +559,22 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
  </div>
 </div>
 
+<style>
+#liv #l-gap{position:relative;min-height:calc(var(--hh,100vh)*.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(56px,12vh,120px) 22px;background:#0b0908;color:var(--cream);overflow:hidden}
+#liv #l-gap *{box-sizing:border-box}
+#liv #l-gap::before{content:"";position:absolute;left:50%;top:0;width:min(360px,60vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(217,153,58,.7),transparent)}
+#liv #l-gap .fx{opacity:0;transform:translateY(24px)}
+#liv #l-gap.in .fx{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0)*140ms)}
+#liv #l-gap .eb{margin:0;font:600 12px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+#liv #l-gap h2{margin:clamp(14px,2.4vh,22px) auto 0;max-width:12em;font:200 clamp(38px,min(8vw,11vh),86px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance;color:var(--cream)}
+#liv #l-gap h2 b{display:block;font-weight:800}
+@media (prefers-reduced-motion:reduce){#liv #l-gap .fx{transform:none}#liv #l-gap.in .fx{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
 <div id="liv">
+<section id="l-gap" aria-label="Et chez vous ?">
+ <p class="eb fx" style="--i:0">Et chez vous ?</p>
+ <h2 class="fx" style="--i:1">Même plat,<b>même soin.</b></h2>
+</section>
 <div id="l-app">
  <div id="l-stage">
   <canvas id="l-cv" role="img" aria-label="Animation : le plat est emballé dans un sachet puis glissé dans un sac de livraison"></canvas>
@@ -630,7 +651,7 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
  <p class="eb fx" style="--i:0">À table, ou chez vous</p>
  <h2 class="fx" style="--i:1">Votre table<b>est prête.</b></h2>
  <p class="sub fx" style="--i:2">Commandez en deux minutes, ou racontez-nous votre événement. On s’occupe du reste.</p>
- <div class="go fx" style="--i:3"><a class="fb1" href="https://wa.me/?text=Bonjour%2C%20je%20voudrais%20commander" target="_blank" rel="noopener">Commander maintenant</a><a class="fb2" href="https://wa.me/?text=Bonjour%2C%20j%E2%80%99ai%20un%20%C3%A9v%C3%A9nement" target="_blank" rel="noopener">Un événement ?</a></div>
+ <div class="go fx" style="--i:3"><a class="fb1" href="/plateforme">Commander maintenant</a><a class="fb2" href="/evenement">Un événement ?</a></div>
  <p class="nt fx" style="--i:4">Payé d’abord, livré ensuite · Wave, Orange Money ou carte</p>
  <p class="ft fx" style="--i:5">Dakar · Sénégal</p>
 </section>
@@ -793,7 +814,7 @@ const target=()=>100*ASSETS.reduce((s,a,i)=>s+a.w*prog[i],0)/ASSETS.reduce((s,a)
 const __memo=new Map();
 window.__blob=u=>{let q=__memo.get(u);if(!q){q=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()});q.catch(()=>{__memo.delete(u)});__memo.set(u,q)}return q};
 const __pad=(i,n)=>String(i).padStart(n,'0');
-const __pf=[];for(let i=0;i<185;i++)__pf.push('f/'+__pad(i,4)+'.webp');for(let i=0;i<190;i++)__pf.push('c/'+__pad(i,4)+'.webp');for(let i=0;i<48;i++)__pf.push('va/'+__pad(i,3)+'.webp');
+const __pf=['steak1','steak2','potato1','salad1','parm1','parm2','parm3','onion1'].map(n=>'s/'+n+'.webp');for(let i=0;i<185;i++)__pf.push('f/'+__pad(i,4)+'.webp');for(let i=0;i<190;i++)__pf.push('c/'+__pad(i,4)+'.webp');for(let i=0;i<48;i++)__pf.push('va/'+__pad(i,3)+'.webp');
 let __pfK=0,__pfOn=false;
 let __pfRes;window.__pfDone=new Promise(r=>{__pfRes=r});let __pfAct=0;
 const __pfRun=async()=>{__pfAct++;while(__pfK<__pf.length){const u=__pf[__pfK++];try{await window.__blob(u)}catch(e){}}if(--__pfAct===0)__pfRes()};
@@ -1584,6 +1605,9 @@ window.__R={T:()=>T,snap:()=>snap,size,state:()=>({T,live,off,u,W,Hn,cyBl})};
 </script>
 <script>
 
+(()=>{
+const g=document.getElementById('l-gap');if(g){if(!('IntersectionObserver' in window))g.classList.add('in');else new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)g.classList.add('in');else if(e.boundingClientRect.top>0)g.classList.remove('in')})},{threshold:.35}).observe(g)}
+})();
 (()=>{
 const s=document.getElementById('l-fin');if(!s)return;
 if(!('IntersectionObserver' in window)){s.classList.add('in');return}
