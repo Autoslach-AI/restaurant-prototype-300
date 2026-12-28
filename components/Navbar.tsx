@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShoppingBag, LayoutDashboard, Search, RotateCcw } from 'lucide-react';
 import { Business } from '@/lib/types';
 
@@ -35,6 +37,7 @@ export default function Navbar({
   isRefreshing = false,
 }: NavbarProps) {
   const [localSearch, setLocalSearch] = useState('');
+  const pathname = usePathname();
 
   const currentSearch = searchQuery !== undefined ? searchQuery : localSearch;
 
@@ -153,6 +156,44 @@ export default function Navbar({
             </button>
           </div>
         </div>
+        <nav
+          aria-label="Navigation principale"
+          className="flex items-center gap-1.5 sm:gap-2 pb-2 pt-1.5 border-t border-[#E5DCD0]/60 overflow-x-auto"
+        >
+          <a
+            href="/"
+            aria-current={pathname === '/' ? 'page' : undefined}
+            className={`px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shrink-0 transition-colors ${
+              pathname === '/'
+                ? 'bg-white text-[#B5451B] font-extrabold border border-[#E5DCD0] shadow-2xs'
+                : 'text-[#6B6259] hover:text-[#241F1B] hover:bg-[#F4EFE6] font-medium'
+            }`}
+          >
+            Accueil
+          </a>
+          <Link
+            href="/evenement"
+            aria-current={pathname === '/evenement' || pathname?.startsWith('/evenement/') ? 'page' : undefined}
+            className={`px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shrink-0 transition-colors ${
+              pathname === '/evenement' || pathname?.startsWith('/evenement/')
+                ? 'bg-white text-[#B5451B] font-extrabold border border-[#E5DCD0] shadow-2xs'
+                : 'text-[#6B6259] hover:text-[#241F1B] hover:bg-[#F4EFE6] font-medium'
+            }`}
+          >
+            Événement
+          </Link>
+          <Link
+            href="/plateforme"
+            aria-current={pathname === '/plateforme' || pathname?.startsWith('/plateforme/') ? 'page' : undefined}
+            className={`px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shrink-0 transition-colors ${
+              pathname === '/plateforme' || pathname?.startsWith('/plateforme/')
+                ? 'bg-white text-[#B5451B] font-extrabold border border-[#E5DCD0] shadow-2xs'
+                : 'text-[#6B6259] hover:text-[#241F1B] hover:bg-[#F4EFE6] font-medium'
+            }`}
+          >
+            Plateforme
+          </Link>
+        </nav>
       </div>
     </header>
   );
