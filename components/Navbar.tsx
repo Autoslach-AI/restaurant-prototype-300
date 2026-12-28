@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ShoppingBag, LayoutDashboard, Search, RotateCcw } from 'lucide-react';
 import { Business } from '@/lib/types';
 
@@ -38,6 +38,25 @@ export default function Navbar({
 }: NavbarProps) {
   const [localSearch, setLocalSearch] = useState('');
   const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey && event.shiftKey && event.code === 'KeyD') {
+        event.preventDefault();
+        if (pathname?.startsWith('/plateforme')) {
+          setViewMode('merchant');
+        } else {
+          router.push('/plateforme?vue=dashboard');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [pathname, router, setViewMode]);
 
   const currentSearch = searchQuery !== undefined ? searchQuery : localSearch;
 
@@ -116,6 +135,7 @@ export default function Navbar({
               </button>
               <button
                 onClick={() => setViewMode('merchant')}
+                title="Dashboard (Alt+Maj+D)"
                 className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   viewMode === 'merchant'
                     ? 'bg-[#1B4B4A] text-white shadow-2xs font-extrabold'

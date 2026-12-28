@@ -250,6 +250,12 @@ export default function HomePage() {
   const [paymentModalOrder, setPaymentModalOrder] = useState<Order | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('vue') === 'dashboard') {
+      setViewMode('merchant');
+    }
+  }, []);
+
   // Check URL params for direct payment link click
   useEffect(() => {
     if (typeof window !== 'undefined') {
