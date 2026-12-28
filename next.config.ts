@@ -57,6 +57,15 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/landing/index.html',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
