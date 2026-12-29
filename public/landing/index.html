@@ -195,7 +195,6 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
 .h-btn.h-ghost{border-color:var(--h-line);color:var(--h-cream);background:rgba(13,11,9,.28)}
 .h-btn.h-ghost:hover{background:rgba(247,241,232,.14);border-color:rgba(247,241,232,.6);transform:translateY(-2px)}
 @media(max-width:520px){.h-nc{display:none}.h-btn{flex:1 1 100%}#h-app nav{gap:10px}#h-app nav a{font-size:.8rem}.h-logo{font-size:1.05rem}.h-logo span{display:none}}
-@media(max-width:375px){#h-app nav a[data-go="menu"]{display:none}}
 @media(max-width:340px){#h-app nav a{font-size:.74rem}}
 /* tant que le défilement ne les a pas fait apparaître, l'en-tête et le texte ne captent pas les clics */
 .h-off{pointer-events:none}
@@ -477,7 +476,6 @@ html.intro:not(.done),html.intro:not(.done) body{overflow:hidden}
       <nav aria-label="Navigation principale">
         <a href="#plats" data-go="menu">Plats</a>
         <a href="/evenement">Événement</a>
-        <a href="/plateforme">Plateforme</a>
         <a href="/plateforme?vue=dashboard">Dashboard</a>
         <a class="h-nc" href="https://wa.me/?text=Bonjour%20Chez%20Ami" target="_blank" rel="noopener">Contact</a>
       </nav>
@@ -1035,11 +1033,15 @@ function reset(){
   window.scrollTo(0,0);
   layout(); ctx.clearRect(0,0,cv.width,cv.height);
 }
-async function play(){
+async function play(toHero){
   const tk=++token; reset();
   try{
     await runCount(tk);
     await sleepTk(180,tk);
+    if(toHero){   /* lien « Accueil » des autres pages (#accueil) : après le pourcentage, on arrive directement sur la vidéo d'accueil */
+      pre.style.display='none'; layout(); app.classList.add('rise'); wantPlay=true; vidOn=true; tryPlay(); sub.classList.add('show');
+      window.scrollTo(0,Math.round(hh*2.05)); finish(); return;
+    }
     if(RM){
       pre.style.display='none'; layout(); app.classList.add('rise'); wantPlay=true; vidOn=true; sub.classList.add('show');
       await sleepTk(400,tk); finish(); return;
@@ -1111,7 +1113,7 @@ async function toMenu(e){
 document.querySelectorAll('[data-go="menu"]').forEach(a=>a.addEventListener('click',toMenu));
 $('.h-logo').addEventListener('click',e=>e.preventDefault());
 
-layout(); installTracks(); onScroll(); play();
+layout(); installTracks(); onScroll(); play(/^#accueil/.test(location.hash));
 window.__paint=p=>{lastP=-1;paint(p)};
 window.__h={TR,P,ZS,state:()=>({native:NATIVE,hh,W,off:offVal,y:window.scrollY,pd,sEnd,F})};
 })();
