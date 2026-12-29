@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore }
 import { Check } from 'lucide-react';
 import { getStore, AppStore } from '@/lib/store';
 import PlateformeNav from '@/components/PlateformeNav';
+import PageLoader from '@/components/PageLoader';
 import ScrollFilm from '@/components/ScrollFilm/ScrollFilm';
 import ClientStorefront from '@/components/ClientStorefront';
 import MerchantDashboard from '@/components/MerchantDashboard';
@@ -528,11 +529,7 @@ export default function HomePage() {
   };
 
   if (!mounted) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
-      </div>
-    );
+    return <PageLoader />;
   }
 
   return (
