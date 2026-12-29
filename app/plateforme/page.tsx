@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { Check } from 'lucide-react';
 import { getStore, AppStore } from '@/lib/store';
-import Navbar from '@/components/Navbar';
+import PlateformeNav from '@/components/PlateformeNav';
 import ScrollFilm from '@/components/ScrollFilm/ScrollFilm';
 import ClientStorefront from '@/components/ClientStorefront';
 import MerchantDashboard from '@/components/MerchantDashboard';
@@ -537,25 +537,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg)] font-sans antialiased text-[var(--color-text)] selection:bg-[var(--color-accent-primary)] selection:text-white">
-      {/* Global Navbar */}
-      <Navbar
-        viewMode={viewMode}
-        setViewMode={setViewMode}
-        activeBusiness={activeBusiness}
-        businesses={businesses}
-        onSelectBusiness={handleSelectBusiness}
-        cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)}
-        onOpenCart={() => setIsCartOpen(true)}
-        onToggleWhatsAppSim={() => setIsWhatsAppOpen(!isWhatsAppOpen)}
-        isWhatsAppOpen={isWhatsAppOpen}
-        onResetData={() => {
-          console.log('[DEBUG_REFRESH_CLICK] Navbar onResetData button clicked');
-          refreshAllData();
-        }}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        isRefreshing={isRefreshing}
-      />
+      <PlateformeNav viewMode={viewMode} setViewMode={setViewMode} />
 
       {/* Main View Mode */}
       {viewMode === 'client' ? (
