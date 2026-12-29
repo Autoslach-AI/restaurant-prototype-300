@@ -1,5 +1,7 @@
 'use client';
 
+import { ShoppingBag, LayoutDashboard } from 'lucide-react';
+
 interface PlateformeNavProps {
   viewMode: 'client' | 'merchant';
   setViewMode: (mode: 'client' | 'merchant') => void;
@@ -10,48 +12,53 @@ export default function PlateformeNav({
   setViewMode,
 }: PlateformeNavProps) {
   return (
-    <div className="sticky top-2 z-40 flex justify-center bg-transparent pointer-events-none px-2">
+    <header className="sticky top-0 z-40 w-full bg-[#FAF7F2] border-b border-[#E5DCD0]">
       <nav
         aria-label="Navigation principale"
-        className="pointer-events-auto flex items-center max-w-[calc(100vw-16px)] overflow-x-auto rounded-full bg-[#241F1B] border border-[rgba(247,241,232,0.16)] px-5 py-2.5 gap-4 sm:gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap max-[400px]:px-3 max-[400px]:gap-2.5 max-[400px]:text-[10px] max-[400px]:tracking-[0.05em]"
+        className="flex items-center h-12 gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8 whitespace-nowrap overflow-x-auto"
       >
         <a
           href="/landing/index.html#accueil"
-          className="text-[#F7F1E8]/80 hover:text-[#F7F1E8] transition-colors shrink-0"
+          className="text-xs font-bold text-[#6B6259] hover:text-[#241F1B] transition-colors shrink-0"
         >
           Accueil
         </a>
         <a
           href="/evenement"
-          className="text-[#F7F1E8]/80 hover:text-[#F7F1E8] transition-colors shrink-0"
+          className="text-xs font-bold text-[#6B6259] hover:text-[#241F1B] transition-colors shrink-0"
         >
           Événement
         </a>
-        <button
-          type="button"
-          onClick={() => setViewMode('client')}
-          aria-current={viewMode === 'client' ? 'true' : undefined}
-          className={`cursor-pointer transition-colors shrink-0 ${
-            viewMode === 'client'
-              ? 'text-[#e2764a] underline underline-offset-4'
-              : 'text-[#F7F1E8]/80 hover:text-[#F7F1E8]'
-          }`}
-        >
-          Boutique
-        </button>
-        <button
-          type="button"
-          onClick={() => setViewMode('merchant')}
-          aria-current={viewMode === 'merchant' ? 'true' : undefined}
-          className={`cursor-pointer transition-colors shrink-0 ${
-            viewMode === 'merchant'
-              ? 'text-[#e2764a] underline underline-offset-4'
-              : 'text-[#F7F1E8]/80 hover:text-[#F7F1E8]'
-          }`}
-        >
-          Dashboard
-        </button>
+        <div aria-hidden="true" className="h-4 w-px bg-[#E5DCD0] shrink-0" />
+        <div className="flex items-center bg-[#F4EFE6] p-1 rounded-2xl border border-[#E5DCD0] shrink-0">
+          <button
+            type="button"
+            onClick={() => setViewMode('client')}
+            aria-current={viewMode === 'client' ? 'true' : undefined}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              viewMode === 'client'
+                ? 'bg-white text-[#B5451B] shadow-sm'
+                : 'text-[#6B6259] hover:text-[#241F1B]'
+            }`}
+          >
+            <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+            <span>Boutique</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('merchant')}
+            aria-current={viewMode === 'merchant' ? 'true' : undefined}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              viewMode === 'merchant'
+                ? 'bg-[#1B4B4A] text-white shadow-sm'
+                : 'text-[#6B6259] hover:text-[#241F1B]'
+            }`}
+          >
+            <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+            <span>Dashboard</span>
+          </button>
+        </div>
       </nav>
-    </div>
+    </header>
   );
 }
