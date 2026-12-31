@@ -369,7 +369,8 @@ export function mountScrollFilm(root: HTMLElement, cfg: FilmConfig): () => void 
       if (!it.shown) { it.el.style.visibility = 'visible'; it.shown = true; }
       it.el.style.transform = `translate3d(0,${(off - it.h / 2).toFixed(1)}px,0)`;
       it.h2.style.setProperty('--gy', `${(it.h / 2 - off - it.h2Top).toFixed(1)}px`); // lumière fixe au centre de l'écran
-      if (Math.abs(off) < nearest) { nearest = Math.abs(off); nearestY = vh / 2 + off; }
+      const hasContent = (win.innerWidth <= 768 ? it.cfg.mobile : it.cfg.desktop).length > 0 || Boolean(it.cfg.cta);
+      if (hasContent && Math.abs(off) < nearest) { nearest = Math.abs(off); nearestY = vh / 2 + off; }
       if (it.cta) {
         const o = smooth(1 - Math.abs(off) / (vh * 0.45));
         it.cta.style.opacity = o.toFixed(3);
@@ -450,23 +451,52 @@ export function mountScrollFilm(root: HTMLElement, cfg: FilmConfig): () => void 
     try { await Promise.all([document.fonts.load('100px "Film Display"'), document.fonts.load('12px "Film Mono"')]); } catch { /* polices indisponibles : on continue avec les polices de secours */ }
     if (disposed) return;
     layout(); readScroll();
-    await loadRange(0, chapterSheetCount[0], (p) => {
-      loaderPct.textContent = `${Math.round(p * 100)} %`;
-      loaderFill.style.width = `${p * 100}%`;
-    });
-    if (disposed) return;
     cur = target;                                             // on démarre à la bonne place si la page est déjà scrollée
     const first = frameIndexAt(cur * TOTAL);
-    curSheet = frames[first].sheet;
+    const s0 = frames[first].sheet;
+    const initialIndices = [s0, s0 + 1, s0 + 2, s0 + 3].filter((i) => i >= 0 && i < sheets.length);
+    let initDone = 0;
+    await Promise.all(initialIndices.map(async (i) => {
+      await loadSheet(sheets[i]);
+      if (disposed) return;
+      initDone++;
+      const p = initDone / initialIndices.length;
+      loaderPct.textContent = `${Math.round(p * 100)} %`;
+      loaderFill.style.width = `${p * 100}%`;
+    }));
+    if (disposed) return;
+    curSheet = s0;
     await ensureBitmap(curSheet);                             // la première image est prête avant de retirer l'écran de chargement
     if (disposed) return;
     draw(first);
     loader.classList.add('sf-done');
     start();
-    for (let c = 1; c < cfg.chapters.length && !disposed; c++) {
-      await loadRange(chapterFirstSheet[c], chapterFirstSheet[c] + chapterSheetCount[c]);
-    }
-    root.setAttribute('data-film-loaded', 'true');
+    const inFlight = new Set<number>();
+    const failed = new Set<number>();
+    initialIndices.forEach((i) => { if (!sheets[i].ok) failed.add(i); });
+    const pickNext = (): number => {
+      for (let i = curSheet; i < sheets.length; i++) {
+        if (!sheets[i].ok && !inFlight.has(i) && !failed.has(i)) return i;
+      }
+      for (let i = curSheet - 1; i >= 0; i--) {
+        if (!sheets[i].ok && !inFlight.has(i) && !failed.has(i)) return i;
+      }
+      return -1;
+    };
+    const worker = async () => {
+      while (!disposed) {
+        const i = pickNext();
+        if (i < 0) return;
+        inFlight.add(i);
+        await loadSheet(sheets[i]);
+        inFlight.delete(i);
+        if (disposed) return;
+        if (!sheets[i].ok) failed.add(i);
+        manageBitmaps();
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (!disposed) root.setAttribute('data-film-loaded', 'true');
   })();
 
   /* ---------- nettoyage ---------- */
