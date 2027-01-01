@@ -715,12 +715,12 @@ const TR=[
     {offset:.38,transform:'translate3d(7%,0,0)',easing:LIN},
     {offset:.62,transform:'translate3d(-7%,0,0)',easing:EIN},
     {offset:1,transform:'translate3d(calc(var(--h-fx)*-100%),0,0)'}]},
-  inOut('h-hd', [UIIN[0],UIIN[0]+.3],[OUT[0],OUT[1]-.05],{opacity:0,transform:Y('-16px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-10px')}),
-  inOut('h-eb', [UIIN[0]+.04,UIIN[0]+.40],[OUT[0],OUT[1]-.1],{opacity:0,transform:Y('14px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-18px')}),
-  inOut('h-l1', [UIIN[0]+.08,UIIN[0]+.44],[OUT[0]+.02,OUT[1]-.07],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
-  inOut('h-l2', [UIIN[0]+.14,UIIN[0]+.50],[OUT[0]+.04,OUT[1]-.04],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
-  inOut('h-l3', [UIIN[0]+.20,UIIN[0]+.56],[OUT[0]+.06,OUT[1]-.01],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
-  inOut('h-cta',[UIIN[0]+.30,UIIN[0]+.66],[OUT[0]+.08,OUT[1]],{opacity:0,transform:Y('22px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-22px')}),
+  inOut('h-hd', [UIIN[0],UIIN[0]+.14],[OUT[0],OUT[1]-.05],{opacity:0,transform:Y('-16px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-10px')}),
+  inOut('h-eb', [UIIN[0]+.02,UIIN[0]+.16],[OUT[0],OUT[1]-.1],{opacity:0,transform:Y('14px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-18px')}),
+  inOut('h-l1', [UIIN[0]+.04,UIIN[0]+.20],[OUT[0]+.02,OUT[1]-.07],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
+  inOut('h-l2', [UIIN[0]+.07,UIIN[0]+.23],[OUT[0]+.04,OUT[1]-.04],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
+  inOut('h-l3', [UIIN[0]+.10,UIIN[0]+.26],[OUT[0]+.06,OUT[1]-.01],{opacity:0,transform:Y('112%')},{opacity:1,transform:Y('0%')},{opacity:0,transform:Y('-112%')}),
+  inOut('h-cta',[UIIN[0]+.12,UIIN[0]+.28],[OUT[0]+.08,OUT[1]],{opacity:0,transform:Y('22px')},{opacity:1,transform:Y('0px')},{opacity:0,transform:Y('-22px')}),
 ];
 /* Ces animations sont rattachées au défilement (ScrollTimeline) : le navigateur les fait tourner
    hors du fil principal. Seul le zoom dans les lettres (canvas) est dessiné par le script. */
@@ -1072,7 +1072,7 @@ function onScroll(){
     tick=false;
     const y=window.scrollY, s=y/(hh||1);
     updateTracks();
-    const ui=s>UIIN[0]+.25&&s<OUT[0]+.1;
+    const ui=s>UIIN[0]+.02&&s<OUT[0]+.1;
     hd.classList.toggle('h-off',!ui); hero.classList.toggle('h-off',!ui);
     rep.classList.toggle('away',y>40);
     const vis=s<DK[1]-.05;                 // la vidéo n'est plus visible une fois l'écran noirci
