@@ -23,7 +23,7 @@ export default function PageLoader() {
         </svg>
       </div>
       <div className="flex flex-col items-center gap-1">
-        <p className="text-[#F7F1E8] font-semibold">Chez Ami</p>
+        <p className="text-[#F7F1E8] font-semibold">Staffing Agency</p>
         <p className="text-[11px] uppercase tracking-[0.18em] text-[#F7F1E8]/60">
           Chargement
         </p>

@@ -35,7 +35,7 @@ export const INITIAL_PAYMENT_GATEWAYS: PaymentGatewayConfig[] = [
 export const INITIAL_BUSINESSES: Business[] = [
   {
     id: 'biz_dakar_gourmet',
-    name: 'Chez Ami - Grillades & Maquis Dakar',
+    name: 'Staffing Agency - Grillades & Maquis Dakar',
     business_type: 'restaurant',
     whatsapp_number: '+221 77 845 12 90',
     logo_url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=300&q=80',
@@ -353,7 +353,7 @@ export const INITIAL_AGENT_EVENTS: AgentEvent[] = [
       recipient_name: 'Fatou Diallo',
       recipient_phone: '+221 77 654 32 10',
       channel: 'whatsapp_client',
-      message: 'Bonjour Fatou Diallo ! 👋 Confirmation de la commande #ord_1001 chez Chez Ami. Total: 8,000 XOF.',
+      message: 'Bonjour Fatou Diallo ! 👋 Confirmation de la commande #ord_1001 chez Staffing Agency. Total: 8,000 XOF.',
       payment_link: 'https://pay.commercewa.app/pay/ord_1001',
     },
     created_at: new Date(Date.now() - 1000 * 60 * 20).toISOString(),
@@ -364,7 +364,7 @@ export const INITIAL_AGENT_EVENTS: AgentEvent[] = [
     order_id: 'ord_1001',
     event_type: 'order_alert_sent',
     payload: {
-      recipient_name: 'Commerçant - Chez Ami',
+      recipient_name: 'Commerçant - Staffing Agency',
       recipient_phone: '+221 77 845 12 90',
       channel: 'whatsapp_merchant',
       message: '🚨 NOUVELLE COMMANDE REÇUE (#ord_1001) - Fatou Diallo - 8,000 XOF',
